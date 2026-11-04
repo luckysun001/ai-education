@@ -166,6 +166,27 @@ A：非常欢迎！看每个项目的 CONTRIBUTING.md，按照流程来就可以
 
 ---
 
+## 🧪 文档校验与持续集成 (CI)
+
+本仓库为纯文档仓库（无可执行代码），CI 仅校验「内部链接正确性」：
+
+- **触发条件**：`push` 与 `pull_request` 均覆盖 `main` 与 `dev` 分支
+- **运行环境**：Ubuntu，Python 3.11（单任务，无多版本矩阵）
+- **校验内容**：运行 `.github/scripts/check_links.py`，扫描 README 与子文档中的相对链接是否失效
+
+本地复现 CI 的等价命令：
+
+```bash
+python .github/scripts/check_links.py
+```
+
+### 贡献与本地预览
+
+- 内容贡献流程见 `CONTRIBUTING.md`
+- 文档均为 Markdown，可用任意 Markdown 预览工具在本地查看
+
+---
+
 ## 📄 许可证
 
 MIT License
