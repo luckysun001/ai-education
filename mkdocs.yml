@@ -1,0 +1,98 @@
+site_name: 开源 AI 实战指南
+site_description: 三个完整项目，从入门到精通，从打工到创业 —— AI 行业应用 / 职业技能 / 无代码实战
+site_author: luckysun001
+repo_url: https://github.com/luckysun001/ai-education
+repo_name: luckysun001/ai-education
+
+# 说明：本项目 Markdown 散落在根与三个子项目目录，没有独立的 docs/。
+# 构建前先运行 python scripts/sync_docs.py，把 md 收集到临时 docs/（已 gitignore）。
+# 导航路径相对 docs/ 编写，与源文件目录结构一致。
+
+theme:
+  name: material
+  language: zh
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - search.highlight
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/brightness-7
+        name: 切换到深色模式
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/brightness-4
+        name: 切换到浅色模式
+
+plugins:
+  - search
+
+markdown_extensions:
+  # MkDocs 1.6 默认 slug 会丢弃中文字符（标题 id 变成 _1/_2），
+  # 这里显式使用 pymdownx 的 Unicode slug，保证中文锚点链接可用
+  - toc:
+      permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify {kwds: {case: lower}}
+  - tables
+  - fenced_code
+  - admonition
+
+nav:
+  - 首页: README.md
+  - AI 行业应用百宝箱:
+      - 总览: ai-industry-toolkit/README.md
+      - 入门指南:
+          - AI 基础: ai-industry-toolkit/getting-started/01-ai-basics.md
+          - 提示词工程: ai-industry-toolkit/getting-started/02-prompt-engineering.md
+          - 常用工具: ai-industry-toolkit/getting-started/03-common-tools.md
+          - AI Agent: ai-industry-toolkit/getting-started/04-ai-agent.md
+          - MCP: ai-industry-toolkit/getting-started/05-mcp.md
+      - 行业应用:
+          - 设计: ai-industry-toolkit/industries/design/README.md
+          - 教育: ai-industry-toolkit/industries/education/README.md
+          - 金融: ai-industry-toolkit/industries/finance/README.md
+          - 医疗: ai-industry-toolkit/industries/healthcare/README.md
+          - 人力资源: ai-industry-toolkit/industries/hr/README.md
+          - 法律: ai-industry-toolkit/industries/legal/README.md
+          - 市场营销: ai-industry-toolkit/industries/marketing/README.md
+          - 软件开发: ai-industry-toolkit/industries/software/README.md
+      - Prompt 库:
+          - 分析: ai-industry-toolkit/prompt-library/analysis/README.md
+          - 商业: ai-industry-toolkit/prompt-library/business/README.md
+          - 编程: ai-industry-toolkit/prompt-library/coding/README.md
+          - 创意: ai-industry-toolkit/prompt-library/creative/README.md
+          - 写作: ai-industry-toolkit/prompt-library/writing/README.md
+      - 工具与案例:
+          - 工具: ai-industry-toolkit/tools/README.md
+          - 应用案例: ai-industry-toolkit/use-cases/README.md
+  - AI 职业技能加速器:
+      - 总览: ai-career-accelerator/README.md
+      - 设计师: ai-career-accelerator/designer/README.md
+      - 通用技能: ai-career-accelerator/general-skills/README.md
+      - 人力资源与行政: ai-career-accelerator/hr-and-admin/README.md
+      - 学习路径: ai-career-accelerator/learning-paths/README.md
+      - 管理者与创始人: ai-career-accelerator/manager-and-founder/README.md
+      - 运营: ai-career-accelerator/operations/README.md
+      - 产品经理: ai-career-accelerator/product-manager/README.md
+      - 销售与市场: ai-career-accelerator/sales-and-marketing/README.md
+      - 软件工程师: ai-career-accelerator/software-engineer/README.md
+  - 无代码 AI 实验室:
+      - 总览: no-code-ai-lab/README.md
+      - 入门: no-code-ai-lab/01-getting-started/README.md
+      - 自动化: no-code-ai-lab/02-automation/README.md
+      - AI 助手: no-code-ai-lab/03-ai-assistant/README.md
+      - 内容流水线: no-code-ai-lab/04-content-pipeline/README.md
+      - 效率提升: no-code-ai-lab/05-productivity/README.md
+      - 副业变现: no-code-ai-lab/06-side-hustle/README.md
+  - 项目信息:
+      - 更新日志: CHANGELOG.md
+      - 贡献指南: CONTRIBUTING.md

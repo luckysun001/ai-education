@@ -11,12 +11,18 @@ from pathlib import Path
 
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
 
+# 构建/缓存产物目录，不需要校验（docs/ 由 scripts/sync_docs.py 生成）
+SKIP_DIRS = {".git", ".workbuddy", "docs", "site", "node_modules", "__pycache__"}
+
 
 def main() -> int:
     root = Path(".")
     broken = 0
     total = 0
     for f in sorted(root.rglob("*.md")):
+        rel = f.relative_to(root)
+        if any(part in SKIP_DIRS for part in rel.parts[:-1]):
+            continue
         text = f.read_text(encoding="utf-8", errors="ignore")
         for m in LINK_RE.finditer(text):
             url = m.group(1).strip()

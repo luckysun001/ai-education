@@ -47,3 +47,7 @@ secrets/
 
 __pycache__/
 .pytest_cache/
+
+# MkDocs 构建产物（docs/ 由 scripts/sync_docs.py 生成）
+docs/
+site/

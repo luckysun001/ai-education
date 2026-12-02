@@ -166,6 +166,26 @@ A：非常欢迎！看每个项目的 CONTRIBUTING.md，按照流程来就可以
 
 ---
 
+## 📖 在线阅读站点
+
+内容已配置为 MkDocs Material 静态站点，推送到 `main` 后由 GitHub Actions 自动构建并发布到 GitHub Pages：
+
+> 站点地址：https://luckysun001.github.io/ai-education/
+> （需在仓库 Settings → Pages 中把 Source 设为「GitHub Actions」后生效）
+
+本地预览与构建：
+
+```bash
+pip install -r requirements-docs.txt
+python scripts/sync_docs.py    # 把散落各处的 Markdown 收集到临时 docs/（已 gitignore）
+mkdocs serve                   # 本地预览 http://127.0.0.1:8000
+mkdocs build --strict          # 严格构建，与 CI 一致（断链/警告即失败）
+```
+
+站点配置见 `mkdocs.yml`，导航按三个子项目组织；中文锚点使用 `pymdownx.slugs` 的 Unicode slug，与 GitHub 的锚点规则保持一致。
+
+---
+
 ## 🧪 文档校验与持续集成 (CI)
 
 本仓库为纯文档仓库（无可执行代码），CI 仅校验「内部链接正确性」：

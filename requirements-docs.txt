@@ -1,0 +1,6 @@
+# 静态站点构建依赖（GitHub Pages 部署用）
+# 锁定版本避免 Material 主题破坏性升级导致构建失败
+mkdocs>=1.6,<2.0
+mkdocs-material>=9.5,<10.0
+# 中文锚点 slug（mkdocs.yml 里 toc.slugify 引用 pymdownx.slugs.uslugify）
+pymdown-extensions>=10.0,<11.0
