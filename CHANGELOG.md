@@ -13,6 +13,29 @@
 
 ---
 
+## [v2.3] — 2026-12-02
+
+新增在线阅读站点：46 篇文档从「只能在 GitHub 逐个点开」变成可搜索、带侧边导航的文档站。
+
+### 新增
+
+- **MkDocs Material 静态站点**
+  - `mkdocs.yml`：按三个子项目组织导航（行业百宝箱 / 职业技能 / 无代码实验室），启用中文搜索、深色模式、代码复制
+  - `scripts/sync_docs.py`：把散落在根目录与各子项目目录的 Markdown 收集到临时 `docs/`（已 gitignore），保持「一份源文件、两种呈现」
+  - `.github/workflows/docs.yml`：推送 `main` 自动构建并以 `--strict` 模式部署到 GitHub Pages
+  - `requirements-docs.txt`：锁定 mkdocs / mkdocs-material / pymdown-extensions 版本区间
+  - 线上地址：https://luckysun001.github.io/ai-education/
+
+### 修正
+
+- 中文标题锚点在 MkDocs 1.6 下会被丢弃（生成 `_1`/`_2` 这类 id），改用 `pymdownx.slugs` 的 Unicode slug，
+  使站内目录链接与 GitHub 的锚点规则一致
+- `ai-career-accelerator/learning-paths/README.md` 指向 `#按职业角色分类` 的链接失效——该标题含 emoji，
+  实际锚点是 `#-按职业角色分类`（GitHub 上同样失效），已修正
+- `check_links.py` 跳过 `docs/`、`site/` 等构建产物目录，避免对生成的副本重复校验
+
+---
+
 ## [v2.2] — 2026-10-17
 
 补齐此前标注为「占位 / 正在编写」的章节，并修正字数徽章与实测不符的问题。
