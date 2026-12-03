@@ -132,7 +132,7 @@
 
 ## 如何贡献
 
-1. 发现更好用的工具或更好的用法，在 [prompt-library/](../prompt-library/) 补充对应场景的提示词；
+1. 发现更好用的工具或更好的用法，在 [prompt-library/](../prompt-library/README.md) 补充对应场景的提示词；
 2. 在本页对应类别的表格里补充选型要点或常见坑；
 3. 参考 [入门指南](../getting-started/README.md) 的规范提交。
 

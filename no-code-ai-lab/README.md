@@ -230,8 +230,8 @@
 
 ## 相关项目
 
-- [AI 行业应用百宝箱](../ai-industry-toolkit/)：按行业分类的 AI 应用指南
-- [AI 职业技能加速器](../ai-career-accelerator/)：按职业分类的 AI 技能手册
+- [AI 行业应用百宝箱](../ai-industry-toolkit/README.md)：按行业分类的 AI 应用指南
+- [AI 职业技能加速器](../ai-career-accelerator/README.md)：按职业分类的 AI 技能手册
 - 我们的开源项目系列，覆盖你工作和生活中 AI 应用的方方面面。
 
 ---

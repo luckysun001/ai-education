@@ -57,6 +57,7 @@ nav:
           - AI Agent: ai-industry-toolkit/getting-started/04-ai-agent.md
           - MCP: ai-industry-toolkit/getting-started/05-mcp.md
       - 行业应用:
+          - 索引: ai-industry-toolkit/industries/README.md
           - 设计: ai-industry-toolkit/industries/design/README.md
           - 教育: ai-industry-toolkit/industries/education/README.md
           - 金融: ai-industry-toolkit/industries/finance/README.md

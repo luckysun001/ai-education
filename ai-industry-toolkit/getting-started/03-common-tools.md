@@ -290,5 +290,5 @@ AI 会一本正经地编造数据、案例、法条。**关键结论一定要核
 
 ---
 
-下一步：查看 [Prompt 模板库](../prompt-library/)，找到适合你场景的 Prompt。
+下一步：查看 [Prompt 模板库](../prompt-library/README.md)，找到适合你场景的 Prompt。
 或了解 [AI 智能体](04-ai-agent.md)——这是目前最能拉开效率差距的能力。
