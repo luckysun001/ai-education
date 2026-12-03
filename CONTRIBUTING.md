@@ -24,66 +24,66 @@
 
 ---
 
-## 🚀 开发流程
+## 🚀 贡献流程
 
 ### 1. 环境准备
+
+本仓库以 Markdown 文档为主体，**没有需要安装的 Python 包**（没有 `pyproject.toml`，
+也不需要 `pip install -e .`）。只有预览文档站时才需要装三个构建依赖：
 
 ```bash
 # Fork 并克隆项目
 git clone https://github.com/luckysun001/ai-education.git
 cd ai-education
 
-# 创建虚拟环境
 python -m venv .venv
-source .venv/bin/activate
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 
-# 安装开发依赖
-pip install -e ".[dev]"
+# 仅构建/预览文档站时需要
+pip install -r requirements-docs.txt
 ```
 
-### 2. 代码规范
-
-我们遵循以下规范：
-- **Python**: PEP 8
-- **代码风格**: Black 格式化
-- **导入顺序**: isort
-- **类型注解**: 尽量使用类型注解
-- **文档字符串**: Google 风格
+### 2. 本地预览
 
 ```bash
-# 运行代码格式化
-black .
-isort .
-
-# 运行类型检查
-mypy .
+# 把散落在各子项目目录的 Markdown 汇总到临时 docs/（该目录不入库）
+python scripts/sync_docs.py
+mkdocs serve                     # 默认 http://127.0.0.1:8000
 ```
 
-### 3. 提交 PR
+### 3. 提交前检查
 
-提交 Pull Request 前请确认：
-- ✅ 所有测试通过
-- ✅ 代码已格式化（black + isort）
-- ✅ 相关文档已更新
+- ✅ 内部相对链接有效：`python .github/scripts/check_links.py`
+- ✅ 站点能严格构建（断链或警告即失败，与 CI 一致）：
+  `python scripts/sync_docs.py && mkdocs build --strict`
+- ✅ 新增的文档已登记到 `mkdocs.yml` 的 `nav`，否则不会出现在站点上
 - ✅ Commit Message 清晰有意义
+
+> 如果新增了 Python 脚本（如工具脚本），请遵循 PEP 8 并保持无第三方依赖，
+> 以免又给"纯文档仓"引入安装步骤。
 
 PR 标题格式：
 ```
 <类型>: <简短描述>
 
-类型：feat / fix / docs / style / refactor / test / chore
+类型：feat / fix / docs / style / refactor / chore
 ```
 
 示例：
 ```
-feat: 添加新的审计规则校验功能
-fix: 修复并发任务队列排序问题
-docs: 更新快速开始教程
+docs: 补充提示词工程的失败案例分析
+feat: 新增医疗行业 AI 应用场景
+fix: 修复金融章节的失效链接
 ```
 
 ---
 
 ## 📐 内容贡献规范
+
+> 三个子项目各自带了更细的写作规范，改到对应目录时请一并参考：
+> [AI 行业应用百宝箱](ai-industry-toolkit/CONTRIBUTING.md) ·
+> [AI 职业技能加速器](ai-career-accelerator/CONTRIBUTING.md) ·
+> [无代码 AI 实验室](no-code-ai-lab/CONTRIBUTING.md)
 
 ### Prompt 模板贡献规范
 

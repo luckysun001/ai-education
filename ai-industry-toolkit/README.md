@@ -157,7 +157,7 @@ A：主要有三点：
 
 ## 开源协议
 
-MIT License - 详见 [LICENSE](LICENSE) 文件
+MIT License - 详见仓库根目录 [LICENSE](../LICENSE) 文件
 
 ---
 
